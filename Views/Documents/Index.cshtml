@@ -1,0 +1,36 @@
+﻿@using DMS.WebApp.Data.Entities
+@model List<Document>
+
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Upload Date</th>
+            <th>Version</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var doc in Model)
+        {
+            <tr>
+                <td>@doc.Title</td>
+                <td>@doc.Author</td>
+                <td>@doc.UploadDate</td>
+                <td>
+                    @doc.Versions.Max(x => x.VersionNo)
+                </td>
+                <td>
+                    <a asp-action="ViewDocument"
+                       asp-route-id="@doc.Id"
+                       class="btn btn-primary">
+                        Open
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

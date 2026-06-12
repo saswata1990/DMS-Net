@@ -7,7 +7,7 @@
     Upload Document
 </h1>
 
-<form asp-action="Upload" asp-controller="Documents" method="post">
+<form asp-action="Upload" asp-controller="Documents" method="post" enctype="multipart/form-data">
     <div class="form-group">
         <label asp-for="Title" class="form-label"></label>
         <input type="text" asp-for="Title" class="form-control" placeholder="Title of the document" />

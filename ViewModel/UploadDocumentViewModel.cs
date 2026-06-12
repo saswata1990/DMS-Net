@@ -7,6 +7,7 @@ namespace DMS.WebApp.ViewModel
         [Required]
         public string Title { get; set; }
         public string Description { get; set; }
+
         [Required]
         [Display(Name ="Upload file")]
         public IFormFile DocFile { get; set; }
