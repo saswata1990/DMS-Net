@@ -3,6 +3,7 @@ using DMS.WebApp.ViewModel;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Infrastructure;
 
 namespace DMS.WebApp.Controllers
 {
@@ -90,6 +91,35 @@ namespace DMS.WebApp.Controllers
             }
             return RedirectToAction("Index");
 
+        }
+
+        public async Task<IActionResult> ChangePassword()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var user = await _userManager.FindByEmailAsync(User.Identity.Name);
+            var res = await _signInManager.CheckPasswordSignInAsync(user, model.OldPassword, false);
+            if (!res.Succeeded)
+            {
+                ModelState.AddModelError("", "Something went wrong.Please contact system administrator"); return View(model);
+            }
+            var pc_res = await _userManager.ChangePasswordAsync(user, model.OldPassword, model.Password);
+            if (pc_res.Succeeded)
+            {
+                return RedirectToAction("Index","Home");
+            }
+
+
+            return View(model);
         }
     }
 }

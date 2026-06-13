@@ -13,5 +13,7 @@ namespace DMS.WebApp.Data
 
         public DbSet<Document> Documents { get; set; }
         public DbSet<DocumentVersion> DocumentVersions { get; set; }
+
+        public DbSet<AuditLog> AuditLogs { get; set; }
     }
 }

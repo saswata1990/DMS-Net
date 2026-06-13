@@ -13,9 +13,47 @@
 </div> *@
 
 
-<div class="container-fluid">
+@* <div class="container-fluid">
 
     <iframe src="@Url.Action("ViewPDF", "Documents", new { id = Model })" width="100%" height="900">
     </iframe>
 
-</div>
+</div> *@
+
+<div id="viewer"></div>
+
+@section Scripts {
+    <script type="text/javascript">
+
+        $(document).ready(()=>{
+
+
+            
+
+
+
+        })
+
+        const pageCount = @ViewBag.PageCount;
+
+        for(let page=0;
+            page<pageCount;
+            page++)
+        {
+            const img =
+                document.createElement("img");
+
+            img.src =
+              `/Documents/PageImage?documentId=@Model&page=${page}`;
+
+            img.className =
+                "img-fluid mb-3 border";
+
+            document
+                .getElementById("viewer")
+                .appendChild(img);
+
+                document.addEventListener("contextmenu",e => e.preventDefault());
+        }
+    </script>
+}

@@ -1,5 +1,6 @@
 using DMS.WebApp.Data;
 using DMS.WebApp.Data.Entities;
+using DMS.WebApp.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,6 +20,8 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddScoped<IPdfRenderService, PdfRenderService>();
 
 var app = builder.Build();
 

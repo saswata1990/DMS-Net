@@ -37,13 +37,18 @@ namespace DMS.WebApp.Controllers
             List<DocumentVersion> recentDocuments = _context.DocumentVersions.OrderByDescending(x => x.UploadedOn).Take(5).Include(x => x.Document).Where(x=>x.Document.IsActive==true).ToList();
 
 
+            //Recent Documents
+            List<AuditLog> recentActivities = _context.AuditLogs.OrderByDescending(x => x.TimeStamp).Take(8).ToList();
+
+
             DashboardViewModel model = new DashboardViewModel
             {
                 TotalDocuments = docCount,
                 TotalUsers = totalUsers,
                 TotalVersions = versionCount,
                 TodaysUploads= todaysUpload,
-                RecentUploads = recentDocuments
+                RecentUploads = recentDocuments,
+                RecentActivities = recentActivities
             };
 
             return View(model);

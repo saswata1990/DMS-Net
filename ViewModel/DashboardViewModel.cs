@@ -9,5 +9,6 @@ namespace DMS.WebApp.ViewModel
         public int TotalVersions { get; set; }
         public int TodaysUploads { get; internal set; }
         public List<DocumentVersion> RecentUploads { get; internal set; }
+        public List<AuditLog> RecentActivities { get; internal set; }
     }
 }
