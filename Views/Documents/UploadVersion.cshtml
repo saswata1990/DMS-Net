@@ -1,0 +1,65 @@
+﻿@using DMS.WebApp.Data.Entities
+@using DMS.WebApp.ViewModel
+@model UploadVersionViewModel
+
+<h1>Version History</h1>
+<span class="h6">For document @ViewBag.DocumentTitle.ToString()</span>
+
+@{
+    var title = ViewBag.DocumentTitle.ToString();
+    if ((int)ViewBag.VersionCount == 0)
+    {
+        <div class="alert alert-danger">
+            No versions exist for this document. Click to upload <button asp-action="Upload" asp-controller="Documents" class="btn btn-danger">Upload</button>
+        </div>
+        
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Version</th>
+                    <th>FileName</th>
+                    <th>Author</th>
+                    <th>Upload Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var doc in (List<DocumentVersion>)ViewBag.Versions)
+                {
+                    <tr>
+                        <td>@doc.VersionNo</td>
+                        <td>@doc.FilePath</td>
+                        <td>@doc.UploadedBy</td>
+                        <td>@doc.UploadedOn</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <h2>Upload a new Version</h2>
+
+        <div class="alert alert-danger" asp-validation-summary="All"></div>
+        
+        <form method="post" asp-action="UploadVersion" enctype="multipart/form-data">
+            <div class="form-group">
+                <label asp-for="ID" class="form-label"></label>
+                <input asp-for="ID" type="text" class="form-control disabled" value="@ViewBag.DocId" disabled/>
+            </div>
+            <div class="form-group">
+                <label class="form-label"></label>
+                <input  type="text" class="form-control disabled" value="@title" disabled />
+            </div>
+            <div class="form-group">
+                <label asp-for="DocFile" class="form-label"></label>
+                <input type="file" asp-for="DocFile" class="form-control" placeholder="upload your file here" />
+            </div>
+            <div class="pt-2 d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary m-1">Upload File</button>
+            </div>
+        </form>
+    }
+
+}

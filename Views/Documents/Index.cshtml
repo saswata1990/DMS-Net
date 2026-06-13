@@ -1,6 +1,14 @@
 ﻿@using DMS.WebApp.Data.Entities
 @model List<Document>
 
+<h1>My Documents</h1>
+
+@{
+    if (User.IsInRole("Admin"))
+    {
+        <a class="btn btn-primary m-2" asp-action="Upload" asp-controller="Documents">Upload Document</a>
+    }
+}
 
 <table class="table table-striped">
     <thead>
@@ -19,18 +27,27 @@
             <tr>
                 <td>@doc.Title</td>
                 <td>@doc.Author</td>
-                <td>@doc.UploadDate</td>
+                <td>@doc.Versions.Where(x=>x.DocumentId==doc.Id).OrderByDescending(x=>x.VersionNo).First().UploadedOn.ToLocalTime()</td>
                 <td>
                     @doc.Versions.Max(x => x.VersionNo)
                 </td>
                 <td>
                     <a asp-action="ViewDocument"
                        asp-route-id="@doc.Id"
-                       class="btn btn-primary">
+                       class="btn btn-success">
                         Open
                     </a>
+                    @{
+                        if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="UploadVersion" asp-route-id="@doc.Id" class="btn btn-warning">Upload New Version</a>
+                            <a asp-action="Delete" asp-route-id="@doc.Id" class="btn btn-danger">Delete</a>
+                        }
+                    }
+                    
                 </td>
             </tr>
         }
     </tbody>
 </table>
+

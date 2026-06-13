@@ -7,6 +7,8 @@
     Upload Document
 </h1>
 
+<div class="alert alert-danger" asp-validation-summary="All"></div>
+
 <form asp-action="Upload" asp-controller="Documents" method="post" enctype="multipart/form-data">
     <div class="form-group">
         <label asp-for="Title" class="form-label"></label>

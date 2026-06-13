@@ -1,8 +1,171 @@
-﻿@{
+﻿@using DMS.WebApp.ViewModel
+@{
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@model DashboardViewModel
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card border-primary shadow-sm">
+            <div class="card-body">
+                <h2>@Model.TotalDocuments</h2>
+                <small>Total Documents</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-success shadow-sm">
+            <div class="card-body">
+                <h2>@Model.TotalUsers</h2>
+                <small>Registered Users</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-warning shadow-sm">
+            <div class="card-body">
+                <h2>@Model.TotalVersions</h2>
+                <small>Document Versions</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card border-info shadow-sm">
+            <div class="card-body">
+                <h2>@Model.TodaysUploads</h2>
+                <small>Today's Uploads</small>
+            </div>
+        </div>
+    </div>
+
 </div>
+
+<div class="row">
+    @{
+        var rClass = User.Identity.IsAuthenticated == true ? "col-lg-8" : "col-lg-12";
+    }
+    <div class="@rClass">
+
+        <div class="card shadow-sm">
+
+            <div class="card-header">
+                Recent Documents
+            </div>
+
+            <div class="card-body p-0">
+
+                <table class="table table-hover mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Version</th>
+                            <th>Uploaded On</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var doc in Model.RecentUploads)
+                        {
+                            <tr>
+
+                                <td>@doc.Document.Title</td>
+
+                                <td>@doc.Document.Author</td>
+
+                                <td>
+                                    @doc.VersionNo
+                                </td>
+
+                                <td>
+                                    @doc.UploadedOn.ToString("dd-MMM-yyyy")
+                                </td>
+
+                                <td>
+                                    <a class="btn btn-sm btn-primary" asp-action="ViewDocument" asp-controller="Documents" asp-route-id="@doc.DocumentId">
+                                        Open
+                                    </a>
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+ @{
+            if (User.Identity.IsAuthenticated)
+            {
+
+    <div class="col-lg-4">
+
+        <!-- Recent Activity -->
+        <!-- Quick Actions -->
+       
+                <div class="card shadow-sm">
+
+                    <div class="card-header">
+                        Quick Actions
+                    </div>
+
+                    <div class="card-body">
+
+                        @{
+                            if (User.IsInRole("Admin"))
+                            {
+                                <a asp-controller="Document"
+                                       asp-action="Upload"
+                                       class="btn btn-primary mb-2 w-100">
+                                    Upload Document
+                                </a>
+
+                                <a asp-controller="User"
+                                       asp-action="Create"
+                                       class="btn btn-success mb-2 w-100">
+                                    Create User
+                                </a>
+                            }
+                            <a asp-controller="Account"
+                                   asp-action="ChangePassword"
+                                   class="btn btn-warning mb-2 w-100">
+                                Change Password
+                            </a>
+                        }
+
+                
+                        @* <a asp-controller="Audit"
+                       asp-action="Index"
+                       class="btn btn-warning w-100">
+                    View Audit Logs
+                </a> *@
+
+                    </div>
+
+                </div>
+            </div>
+            }
+        }
+        
+
+    
+
+</div>
+
+

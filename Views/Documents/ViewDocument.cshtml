@@ -1,0 +1,21 @@
+﻿@using DMS.WebApp.Data.Entities
+@model Guid
+
+@inject IConfiguration configuration
+
+@* <div class="container-fluid">
+
+    <iframe src="@configuration.GetSection("FileLocationpath").Value/@Model.FilePath"
+            width="100%"
+            height="900px">
+    </iframe>
+
+</div> *@
+
+
+<div class="container-fluid">
+
+    <iframe src="@Url.Action("ViewPDF", "Documents", new { id = Model })" width="100%" height="900">
+    </iframe>
+
+</div>
